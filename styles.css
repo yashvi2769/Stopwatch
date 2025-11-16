@@ -1,0 +1,105 @@
+body{
+    background: linear-gradient(to right, #7487c1, #0a287a);
+    font-family: Ink Free, cursive;
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+@keyframes gradientAnimation {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#MyClockDisplay{
+    transition: transform 0.5s ease-out;
+    letter-spacing: 7px;
+    font-size: 60px;
+    margin:auto;
+    padding:10px;
+    text-align:center;
+    border:2px dashed yellow;
+    border-radius: 40px;
+    width: 55%;
+    margin: auto;
+    background-image: linear-gradient(
+        -225deg,
+      #7161ac 0%,
+      #b1a1c3 29%,
+      #ff1361 67%,
+      #fff800 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textclip 4s linear infinite;
+}
+
+h1{
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 80px;
+    font-family: Ink Free, cursive;
+    text-align: center;
+    color: transparent;
+    background-image: linear-gradient(45deg, #ff0066, #ffcc00, #33ccff, #ff33cc);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    animation: gradientAnimation 5s ease infinite;
+}
+
+@media(max-width:576px){
+    h1{
+        font-size: 40px;
+    }
+
+    #MyClockDisplay{
+        font-size: 40px;
+        width: 80%;
+        padding: 5px;
+    }
+
+    #buttonContainer button{
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+}
+
+@keyframes textclip {
+    to {
+      background-position: 200% center;
+    }
+}
+
+#buttonContainer button{
+    font-size: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s ease;
+    margin-bottom: 40px;
+}
+
+#buttonContainer button:hover{
+    transform: translateY(-15px);
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+#buttonContainer button:focus{
+    outline: none;
+}
+
+.btn-outline-danger{
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-outline-danger:hover{
+    background-color: #dc3545;
+    color: white;
+}
